@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        VULN-17: android:allowBackup="true" + android:debuggable implied by a
+        debug build (CWE-919 / OWASP Mobile Top 10 M10:2024 Insufficient
+        Cryptography & Privacy Controls / M8:2024 Security Misconfiguration).
+        With allowBackup enabled, `adb backup` can pull this app's private
+        data — including whatever InsecureStorage.kt wrote to SharedPreferences
+        (see VULN-18) — off a device with USB debugging enabled, no root
+        required.
+    -->
+    <application
+        android:allowBackup="true"
+        android:label="NovaPay"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.NovaPay">
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+
+        <!--
+            VULN-19: Exported activity with no permission or caller check
+            (CWE-926 Improper Export of Android Application Components /
+            OWASP Mobile Top 10 M8:2024). AccountDetailActivity is exported
+            and reads an account_id straight out of the Intent extras with no
+            check on who sent it — any other app on the device can launch it
+            directly (with any account_id it likes) and read account details
+            meant to be reachable only via the authenticated in-app flow.
+        -->
+        <activity
+            android:name=".AccountDetailActivity"
+            android:exported="true" />
+
+    </application>
+</manifest>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin</h1>
+<p>Every account on NovaPay.</p>
+<div class="panel">
+  {% for u in users %}
+  <div class="ledger-row">
+    <span class="ledger-desc">{{ u['username'] }} &middot; #{{ u['id'] }}</span>
+    <span class="ledger-amt">{{ "Admin" if u['is_admin'] else "Customer" }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

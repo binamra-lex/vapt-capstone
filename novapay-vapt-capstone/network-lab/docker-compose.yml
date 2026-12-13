@@ -1,0 +1,36 @@
+services:
+  novapay-web:
+    build: ../webapp
+    container_name: novapay-web
+    ports:
+      - "5000:5000"
+    networks:
+      - novapay-net
+
+  novapay-ftp:
+    build: ./ftp
+    container_name: novapay-ftp
+    ports:
+      - "2121:2121"
+    networks:
+      - novapay-net
+
+  novapay-legacy:
+    build: ./legacy-service
+    container_name: novapay-legacy
+    ports:
+      - "9000:9000"
+    networks:
+      - novapay-net
+
+  novapay-ssh:
+    build: ./ssh-honeypot
+    container_name: novapay-ssh
+    ports:
+      - "2222:22"
+    networks:
+      - novapay-net
+
+networks:
+  novapay-net:
+    driver: bridge

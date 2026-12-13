@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Statement</h1>
+<p>Account #{{ account['id'] }} &middot; balance ${{ "%.2f"|format(account['balance']) }}</p>
+<div class="panel">
+  {% for t in txns %}
+  <div class="ledger-row">
+    <span class="ledger-desc">{{ t['description'] }}</span>
+    <span class="ledger-amt {{ 'amt-positive' if t['amount'] > 0 else 'amt-negative' }}">{{ "+" if t['amount'] > 0 else "" }}{{ "%.2f"|format(t['amount']) }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile</h1>
+<p>{{ user['username'] }}</p>
+<div class="panel">
+  <form method="post">
+    <label>Notes</label>
+    <input name="notes" value="{{ user['notes'] }}">
+    <button type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}

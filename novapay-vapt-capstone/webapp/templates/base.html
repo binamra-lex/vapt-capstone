@@ -1,0 +1,124 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --ink: #1F2E2B;
+      --ink-soft: #5C6A65;
+      --brand: #0E3B35;
+      --emerald: #2FAE8E;
+      --amber: #D98E2B;
+      --line: #DAD5C8;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .wordmark {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--brand);
+      letter-spacing: -0.01em;
+    }
+    nav {
+      background: var(--brand);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+    }
+    nav .wordmark { color: #fff; margin-right: auto; }
+    nav a {
+      color: #D7E7E2;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      margin-left: 28px;
+    }
+    nav a:hover { color: #fff; border-bottom-color: var(--emerald); }
+    main { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1, h2 { font-family: 'Fraunces', serif; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+    p { color: var(--ink-soft); margin: 0 0 20px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .balance-figure {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: 3rem;
+      color: var(--brand);
+      margin: 4px 0 2px;
+      line-height: 1;
+    }
+    .balance-label { font-size: 0.85rem; color: var(--ink-soft); }
+    label { display: block; font-size: 0.85rem; color: var(--ink-soft); margin: 14px 0 4px; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus { outline: 2px solid var(--emerald); outline-offset: 1px; border-color: var(--emerald); }
+    button {
+      margin-top: 20px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 3px;
+      background: var(--amber);
+      color: #2B1900;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #C27F23; }
+    table { width: 100%; border-collapse: collapse; }
+    .ledger-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-desc { color: var(--ink); }
+    .ledger-amt { font-variant-numeric: tabular-nums; font-weight: 500; }
+    .amt-positive { color: var(--emerald); }
+    .amt-negative { color: var(--ink); }
+    .err { color: #B3482F; font-size: 0.9rem; }
+    a.inline-link { color: var(--brand); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="wordmark">NovaPay</span>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('transfer') }}">Transfer</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      {% if session.get('is_admin') %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Open an account</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

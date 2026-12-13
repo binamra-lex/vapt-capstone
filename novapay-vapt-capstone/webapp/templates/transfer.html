@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Send a transfer</h1>
+<p>Move money to another NovaPay account.</p>
+<div class="panel">
+  {% if message %}<p>{{ message }}</p>{% endif %}
+  <form method="post">
+    <label>To account ID</label>
+    <input name="to_account_id" required>
+    <label>Amount</label>
+    <input name="amount" required>
+    <button type="submit">Send</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<p style="margin-bottom:0;">Welcome back, {{ user['username'] }}</p>
+<div class="panel">
+  <div class="balance-label">Account #{{ account['id'] }} balance</div>
+  <div class="balance-figure">${{ "%.2f"|format(account['balance']) }}</div>
+  <p style="margin:16px 0 0;"><a class="inline-link" href="{{ url_for('statement', account_id=account['id']) }}">View full statement &rarr;</a></p>
+</div>
+{% if user['notes'] %}
+<div class="panel">
+  <div class="balance-label" style="margin-bottom:10px;">Your notes</div>
+  <div>{{ user['notes']|safe }}</div>
+</div>
+{% endif %}
+{% endblock %}

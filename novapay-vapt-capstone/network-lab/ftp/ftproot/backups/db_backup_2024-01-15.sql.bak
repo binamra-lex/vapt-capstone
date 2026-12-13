@@ -1,0 +1,8 @@
+-- NovaPay DB backup (automated nightly backup, retained 2024-01-15)
+-- NOTE: this file should never have been left on a publicly/anonymously
+-- readable FTP share. Treat its presence here itself as a finding
+-- (CWE-200 Information Exposure), separate from whatever it contains.
+
+INSERT INTO users (username, password_hash, is_admin) VALUES ('alice', 'b2a8dc86bf82d265315cb38032e22613', 0);
+INSERT INTO users (username, password_hash, is_admin) VALUES ('bob', '61d9780c7e0789dfcc5e3d43c4be97f0', 0);
+INSERT INTO users (username, password_hash, is_admin) VALUES ('admin', 'c232c7189ef0117b1645ff462b6537fa', 1);

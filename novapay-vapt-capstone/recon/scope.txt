@@ -1,0 +1,9 @@
+# NovaPay — Engagement Scope
+# One line per in-scope host:port. This is the starting point every real
+# VAPT engagement begins from — an agreed, written scope — before any
+# scanning happens.
+
+127.0.0.1:5000    # novapay.local         - customer web portal + REST API
+127.0.0.1:2121    # ftp.novapay.local     - internal file transfer service
+127.0.0.1:9000    # core.novapay.local    - legacy core banking service (internal only, in theory)
+127.0.0.1:2222    # ssh.novapay.local     - service account SSH access (docker-compose only; mapped to 2222 to avoid clashing with your host's own SSH on 22)

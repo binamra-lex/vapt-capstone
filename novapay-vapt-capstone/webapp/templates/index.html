@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Banking that stays out of your way.</h1>
+<p>NovaPay is a straightforward place to keep your money — check your balance, send a transfer, and move on with your day.</p>
+<div class="panel">
+  <p style="margin-bottom:16px;">Already have an account? <a class="inline-link" href="{{ url_for('login') }}">Log in</a>, or <a class="inline-link" href="{{ url_for('register') }}">open a new one</a> in under a minute.</p>
+</div>
+{% endblock %}
