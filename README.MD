@@ -1,83 +1,102 @@
 # NovaPay VAPT Capstone
 
+A full-scope Vulnerability Assessment and Penetration Testing (VAPT) engagement against a fictional fintech company built from scratch. Covers reconnaissance, web application, API, network infrastructure, and mobile security, followed by automated penetration testing report generation.
 
+Designed to simulate an end-to-end professional security assessment rather than a collection of isolated vulnerability demonstrations.
 
+See `docs/architecture.md` for the project architecture and `docs/vulnerabilities.md` for the complete vulnerability catalog, CWE/OWASP mappings, and proof-of-concept commands.
 
-A full-scope penetration test, performed against a fictional fintech
-company I built myself from scratch — covering recon, web, API, network,
-and mobile security, finishing with a client-style report. Built to mirror
-a real VAPT engagement end to end, not six disconnected toy exercises.
+## Project Scope
 
-See `docs/architecture.md` for the full design and `docs/vulnerabilities.md`
-for every planted vulnerability, its CWE/OWASP mapping, and proof-of-concept
-commands confirming it's exploitable.
+| Phase | Area | Description |
+|---|---|---|
+| 1 | Web & API | Fintech portal with 11 intentionally vulnerable scenarios |
+| 2 | Network & Recon | Docker-based network lab, Nmap scanning, banner grabbing, and 5 vulnerabilities |
+| 3a | Mobile Security | Android application with 5 vulnerabilities mapped to OWASP Mobile Top 10 2024 |
+| 3b | Reporting | Automated 17-page PDF penetration testing report with 23 detailed findings |
 
-## Status
+**Total: 23 documented vulnerabilities across six security assessment areas.**
 
-- [x] **Phase 1 — Target built: NovaPay web portal + REST API** (`webapp/`)
-      11 intentional vulnerabilities across OWASP Top 10 and OWASP API
-      Security Top 10 categories, every one confirmed exploitable.
-- [x] **Phase 2 — Network lab + recon** (`network-lab/`, `recon/`)
-      5 more vulnerabilities (unauthenticated legacy service, command
-      injection, anonymous FTP, EOL software, weak SSH creds) — including a
-      full chained finding: anonymous FTP leaks the API's JWT secret,
-      letting an attacker forge an admin token with zero valid credentials.
-      nmap + custom recon scripts confirmed working against live services.
-- [x] **Phase 3a — Mobile app** (`mobile-app/`) 5 more vulnerabilities
-      (insecure storage, logged credentials, exported activity, hardcoded
-      secrets, no cert pinning), mapped to OWASP Mobile Top 10 2024.
-      **Caveat:** unlike everything else in this repo, this was NOT
-      compiled/run during development (no Android SDK available) — build it
-      yourself in Android Studio to confirm before relying on it.
-- [x] **Phase 3b — Automated report generator** (`reporting/`) Generates a
-      17-page client-ready PDF from `findings.json` — cover page, executive
-      summary, severity breakdown, scope, methodology, findings table, 23
-      detailed write-ups, and a remediation roadmap. Actually rendered and
-      visually reviewed page-by-page (not just generated), which caught
-      and fixed two real layout bugs. A sample is in `reporting/output/`.
+## Features
 
-## The complete project
+- Web application and REST API security testing.
+- Network reconnaissance and service enumeration.
+- Mobile application security assessment.
+- Vulnerability validation with proof-of-concept commands.
+- Chained attack demonstration involving anonymous FTP and JWT forgery.
+- CWE and OWASP vulnerability mapping.
+- Automated PDF report generation.
+- Severity classification and remediation recommendations.
 
-All six curriculum areas are now built: Recon, Web, API, Network/Infra,
-Mobile, and Reporting. See `docs/vulnerabilities.md` for the full 23-finding
-catalog and `reporting/output/NovaPay_Pentest_Report.pdf` for the generated
-report.
+## Running the Project
 
-## Running the web app + API (Phase 1)
+### 1. Web Application & API
 
 ```bash
 cd webapp
 python3 -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
+
+# Linux / macOS
+source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+
 pip install -r requirements.txt
 python app.py
 ```
 
-Then visit `http://127.0.0.1:5000`. Demo accounts: `alice`/`alicepw123`,
-`bob`/`bobpw456`, `admin`/`n0vapay_adm1n!` — all deliberately weak, as a real
-engagement would often find in practice.
+Open `http://127.0.0.1:5000`.
 
-## Running the full network lab + recon (Phase 2)
+Demo accounts:
+
+| Username | Password |
+|---|---|
+| alice | alicepw123 |
+| bob | bobpw456 |
+| admin | n0vapay_adm1n! |
+
+### 2. Network Lab
 
 ```bash
 cd network-lab
 docker compose up --build
 ```
 
-Then, in another terminal:
+### 3. Reconnaissance
+
+In another terminal:
 
 ```bash
 cd recon
+
 python3 nmap_scan.py --scope scope.txt --out output/nmap_results.json
+
 python3 banner_grab.py --scope scope.txt --out output/banners.json
 ```
 
-See `network-lab/README.md` and `recon/README.md` for details, and
-`docs/vulnerabilities.md` for the full findings catalog including the
-anonymous-FTP-to-forged-admin-JWT chained finding.
+### 4. Mobile Application
 
-## Safety note
+Open the `mobile-app/` directory in Android Studio and build the application.
 
-Every vulnerable service in this repo is for **local-only, authorized
-testing against a target I built myself**. Nothing here should be deployed
-anywhere internet-reachable or pointed at systems you don't own.
+**Note:** The mobile application has not yet been compiled or runtime-tested because an Android SDK was unavailable during development. Its findings should be independently verified before relying on them.
+
+### 5. Automated Reporting
+
+The reporting module generates a client-ready PDF from `findings.json`.
+
+See `reporting/output/NovaPay_Pentest_Report.pdf` for the sample report.
+
+## Documentation
+
+- `docs/architecture.md` — System architecture and design.
+- `docs/vulnerabilities.md` — Complete vulnerability catalog and validation details.
+- `network-lab/README.md` — Network lab setup.
+- `recon/README.md` — Reconnaissance tools and usage.
+- `reporting/output/` — Generated penetration testing report.
+
+## Safety & Disclaimer
+
+This project is an educational security testing environment. All vulnerable services are intentionally configured for local, authorized testing against infrastructure built for this project.
+
+**Do not expose the vulnerable environment to the public internet or test systems without explicit authorization.**
