@@ -1,36 +1,33 @@
+
+
+
 # NovaPay VAPT Capstone
 
-A full-scope Vulnerability Assessment and Penetration Testing (VAPT) engagement against a fictional fintech company built from scratch. Covers reconnaissance, web application, API, network infrastructure, and mobile security, followed by automated penetration testing report generation.
-
-Designed to simulate an end-to-end professional security assessment rather than a collection of isolated vulnerability demonstrations.
-
-See `docs/architecture.md` for the project architecture and `docs/vulnerabilities.md` for the complete vulnerability catalog, CWE/OWASP mappings, and proof-of-concept commands.
+An end-to-end Vulnerability Assessment and Penetration Testing (VAPT) project targeting a fictional fintech company. Covers web, API, network, and mobile security, with automated penetration testing reports.
 
 ## Project Scope
 
 | Phase | Area | Description |
 |---|---|---|
-| 1 | Web & API | Fintech portal with 11 intentionally vulnerable scenarios |
-| 2 | Network & Recon | Docker-based network lab, Nmap scanning, banner grabbing, and 5 vulnerabilities |
-| 3a | Mobile Security | Android application with 5 vulnerabilities mapped to OWASP Mobile Top 10 2024 |
-| 3b | Reporting | Automated 17-page PDF penetration testing report with 23 detailed findings |
+| 1 | Web & API | 11 vulnerable scenarios |
+| 2 | Network & Recon | Docker lab, Nmap, banner grabbing, 5 vulnerabilities |
+| 3a | Mobile | 5 OWASP Mobile Top 10 findings |
+| 3b | Reporting | Automated 17-page PDF with 23 findings |
 
-**Total: 23 documented vulnerabilities across six security assessment areas.**
+**Total: 23 documented vulnerabilities across six assessment areas.**
 
 ## Features
 
-- Web application and REST API security testing.
-- Network reconnaissance and service enumeration.
-- Mobile application security assessment.
-- Vulnerability validation with proof-of-concept commands.
-- Chained attack demonstration involving anonymous FTP and JWT forgery.
-- CWE and OWASP vulnerability mapping.
+- Web, API, network, and mobile security testing.
+- Reconnaissance and service enumeration.
+- Proof-of-concept vulnerability validation.
+- Chained attack demonstration (FTP and JWT forgery).
+- CWE/OWASP mapping and remediation guidance.
 - Automated PDF report generation.
-- Severity classification and remediation recommendations.
 
 ## Running the Project
 
-### 1. Web Application & API
+### 1. Web Application
 
 ```bash
 cd webapp
@@ -48,7 +45,7 @@ python app.py
 
 Open `http://127.0.0.1:5000`.
 
-Demo accounts:
+**Demo accounts:**
 
 | Username | Password |
 |---|---|
@@ -65,38 +62,32 @@ docker compose up --build
 
 ### 3. Reconnaissance
 
-In another terminal:
-
 ```bash
 cd recon
-
 python3 nmap_scan.py --scope scope.txt --out output/nmap_results.json
-
 python3 banner_grab.py --scope scope.txt --out output/banners.json
 ```
 
 ### 4. Mobile Application
 
-Open the `mobile-app/` directory in Android Studio and build the application.
+Open `mobile-app/` in Android Studio and build.
 
-**Note:** The mobile application has not yet been compiled or runtime-tested because an Android SDK was unavailable during development. Its findings should be independently verified before relying on them.
+*Note: Not yet compiled or runtime-tested due to Android SDK unavailability.*
 
-### 5. Automated Reporting
+### 5. Reporting
 
-The reporting module generates a client-ready PDF from `findings.json`.
-
-See `reporting/output/NovaPay_Pentest_Report.pdf` for the sample report.
+Sample report: `reporting/output/NovaPay_Pentest_Report.pdf`
 
 ## Documentation
 
-- `docs/architecture.md` — System architecture and design.
-- `docs/vulnerabilities.md` — Complete vulnerability catalog and validation details.
-- `network-lab/README.md` — Network lab setup.
-- `recon/README.md` — Reconnaissance tools and usage.
-- `reporting/output/` — Generated penetration testing report.
+- `docs/architecture.md` — Architecture.
+- `docs/vulnerabilities.md` — Vulnerability details and PoCs.
+- `network-lab/README.md` — Network setup.
+- `recon/README.md` — Recon tools.
+- `reporting/output/` — Generated reports.
 
-## Safety & Disclaimer
+## Safety Disclaimer
 
-This project is an educational security testing environment. All vulnerable services are intentionally configured for local, authorized testing against infrastructure built for this project.
+Educational environment containing intentionally vulnerable services for authorized local testing only.
 
-**Do not expose the vulnerable environment to the public internet or test systems without explicit authorization.**
+**Never expose it publicly or test systems without explicit authorization.**
